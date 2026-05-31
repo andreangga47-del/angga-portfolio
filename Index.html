@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Portofolio Pribadi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS LANGSUNG DISATUKAN AGAR TIDAK POLOS -->
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #3b82f6;
+            --secondary: #8b5cf6;
+            --accent: linear-gradient(135deg, var(--primary), var(--secondary));
+            --glass-bg: rgba(30, 41, 59, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+
+        .gradient-text { background: var(--accent); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; }
+        .section { padding: 100px 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+        .bg-alt { background-color: rgba(255, 255, 255, 0.02); }
+        .section-title { font-size: 2.5rem; font-weight: 800; margin-bottom: 3rem; text-align: center; position: relative; }
+        .section-title::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 60px; height: 4px; background: var(--accent); border-radius: 2px; }
+
+        .btn { display: inline-block; padding: 12px 28px; border-radius: 30px; font-weight: 600; transition: all 0.3s ease; cursor: pointer; border: none; }
+        .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6); }
+        .w-100 { width: 100%; }
+
+        .navbar { position: fixed; top: 0; width: 100%; z-index: 1000; padding: 20px 0; transition: all 0.3s ease; }
+        .navbar.scrolled { padding: 15px 0; background: var(--glass-bg); backdrop-filter: blur(10px); border-bottom: 1px solid var(--glass-border); }
+        .nav-container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 800; }
+        .logo span { color: var(--primary); }
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-link { font-weight: 600; color: var(--text-muted); transition: color 0.3s ease; position: relative; }
+        .nav-link:hover, .nav-link.active { color: var(--text-main); }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background: var(--accent); transition: width 0.3s ease; }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+        .menu-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .menu-toggle .bar { width: 25px; height: 3px; background: var(--text-main); transition: all 0.3s ease; }
+
+        .hero { align-items: center; text-align: center; padding-top: 150px; }
+        .hero-content { max-width: 800px; margin: 0 auto; }
+        .greeting { font-size: 1.2rem; color: var(--primary); font-weight: 600; margin-bottom: 1rem; letter-spacing: 2px; text-transform: uppercase; }
+        .hero .title { font-size: 4rem; font-weight: 800; line-height: 1.2; margin-bottom: 1.5rem; }
+        .hero .subtitle { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 2.5rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+        .about-text { text-align: center; max-width: 800px; margin: 0 auto; font-size: 1.1rem; color: var(--text-muted); }
+        .about-text p { margin-bottom: 1.5rem; }
+
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+        .skill-card { background: var(--glass-bg); border: 1px solid var(--glass-border); padding: 2rem; border-radius: 20px; text-align: center; transition: transform 0.3s ease, box-shadow 0.3s ease; backdrop-filter: blur(5px); }
+        .skill-card:hover { transform: translateY(-10px); box-shadow: 0 10px 30px rgba(0,0,0,0.5); border-color: var(--primary); }
+        .skill-icon { font-size: 3rem; margin-bottom: 1rem; }
+        .skill-card h3 { margin-bottom: 0.5rem; font-size: 1.2rem; }
+        .skill-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; }
+        .project-card { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 20px; overflow: hidden; transition: transform 0.3s ease; }
+        .project-card:hover { transform: translateY(-10px); }
+        .project-image { width: 100%; height: 200px; background-size: cover; background-position: center; background-color: #3b82f6;}
+        .project-info { padding: 2rem; }
+        .project-info h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+        .project-info p { color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
+        .project-link { color: var(--primary); font-weight: 600; transition: color 0.3s ease; }
+
+        .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .contact-info h3 { font-size: 2rem; margin-bottom: 1rem; }
+        .contact-info p { color: var(--text-muted); margin-bottom: 2rem; }
+        .contact-list li { margin-bottom: 1rem; font-size: 1.1rem; }
+        .contact-form { background: var(--glass-bg); padding: 2.5rem; border-radius: 20px; border: 1px solid var(--glass-border); }
+        .input-group { margin-bottom: 1.5rem; }
+        .input-group input, .input-group textarea { width: 100%; padding: 15px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: var(--text-main); font-family: inherit; font-size: 1rem; }
+        .input-group input:focus, .input-group textarea:focus { outline: none; border-color: var(--primary); }
+
+        footer { text-align: center; padding: 2rem 0; border-top: 1px solid var(--glass-border); color: var(--text-muted); }
+
+        .reveal { opacity: 0; transform: translateY(50px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .hero .title { font-size: 2.5rem; }
+            .contact-wrapper { grid-template-columns: 1fr; gap: 2rem; }
+            .menu-toggle { display: flex; }
+            .nav-links { position: fixed; top: 70px; left: -100%; width: 100%; height: calc(100vh - 70px); background: var(--bg-dark); flex-direction: column; align-items: center; justify-content: center; transition: left 0.3s ease; }
+            .nav-links.active { left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#beranda" class="logo">Porto<span>.</span></a>
+            <nav class="nav-links">
+                <a href="#beranda" class="nav-link active">Beranda</a>
+                <a href="#tentang" class="nav-link">Tentang Saya</a>
+                <a href="#skill" class="nav-link">Skill</a>
+                <a href="#projek" class="nav-link">Projek Saya</a>
+                <a href="#kontak" class="nav-link">Kontak</a>
+            </nav>
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Beranda (Hero) Section -->
+        <section id="beranda" class="hero section reveal">
+            <div class="hero-content">
+                <p class="greeting">Halo, selamat datang!</p>
+                <!-- DATA DARI SPREADSHEET (PROFIL) -->
+                <h1 class="title">Saya seorang <span class="gradient-text"><?= data.profil.Nama || 'Kreator Digital' ?></span>.</h1>
+                <p class="subtitle"><?= data.profil.Subtitle || 'Membangun pengalaman web yang indah.' ?></p>
+                <a href="#projek" class="btn btn-primary">Lihat Projek Saya</a>
+            </div>
+        </section>
+
+        <!-- Tentang Saya Section -->
+        <section id="tentang" class="section reveal">
+            <div class="container">
+                <h2 class="section-title">Tentang Saya</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p><?= data.profil.Tentang1 || 'Penjelasan tentang saya...' ?></p>
+                        <p><?= data.profil.Tentang2 || 'Fokus pada desain UI/UX...' ?></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skill Section -->
+        <section id="skill" class="section reveal bg-alt">
+            <div class="container">
+                <h2 class="section-title">Keahlian (Skill)</h2>
+                <div class="skills-grid">
+                    <!-- LOOPING DATA SKILL DARI SPREADSHEET -->
+                    <? for (var i = 0; i < data.skills.length; i++) { ?>
+                        <div class="skill-card">
+                            <div class="skill-icon">
+                                <? if(data.skills[i].ikon.toString().startsWith('http')) { ?>
+                                    <img src="<?= data.skills[i].ikon ?>" style="width:50px; height:50px; object-fit:contain;">
+                                <? } else { ?>
+                                    <?= data.skills[i].ikon ?>
+                                <? } ?>
+                            </div>
+                            <h3><?= data.skills[i].nama ?></h3>
+                            <p><?= data.skills[i].deskripsi ?></p>
+                        </div>
+                    <? } ?>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projek Saya Section -->
+        <section id="projek" class="section reveal">
+            <div class="container">
+                <h2 class="section-title">Projek Saya</h2>
+                <div class="projects-grid">
+                    <!-- LOOPING DATA PROJEK DARI SPREADSHEET -->
+                    <? for (var j = 0; j < data.projects.length; j++) { ?>
+                        <div class="project-card">
+                            <div class="project-image" style="background-image: url('<?= data.projects[j].gambar ?>');"></div>
+                            <div class="project-info">
+                                <h3><?= data.projects[j].nama ?></h3>
+                                <p><?= data.projects[j].deskripsi ?></p>
+                                <a href="#" class="project-link">Lihat Detail &rarr;</a>
+                            </div>
+                        </div>
+                    <? } ?>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kontak Saya Section -->
+        <section id="kontak" class="section reveal bg-alt">
+            <div class="container">
+                <h2 class="section-title">Kontak Saya</h2>
+                <div class="contact-wrapper">
+                    <div class="contact-info">
+                        <h3>Mari Bekerja Sama!</h3>
+                        <p>Apakah Anda memiliki ide projek atau hanya ingin menyapa? Jangan ragu untuk menghubungi saya.</p>
+                        <ul class="contact-list">
+                            <li>📧 <?= data.profil.Email || 'email@anda.com' ?></li>
+                            <li>📱 <?= data.profil.Telepon || '+62' ?></li>
+                            <li>📍 <?= data.profil.Lokasi || 'Indonesia' ?></li>
+                        </ul>
+                    </div>
+                    <form class="contact-form" id="contact-form">
+                        <div class="input-group">
+                            <input type="text" id="c-nama" placeholder="Nama Anda" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="email" id="c-email" placeholder="Email Anda" required>
+                        </div>
+                        <div class="input-group">
+                            <textarea id="c-pesan" placeholder="Pesan Anda" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" id="btn-kirim" class="btn btn-primary w-100">Kirim Pesan</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Portofolio Pribadi. Dibuat dengan cinta. | <a href="<?= dashboardUrl ?>" target="_blank" style="color:var(--text-muted);text-decoration:underline;opacity:0.5;">Admin</a></p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LANGSUNG DISATUKAN -->
+    <script>
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) { navbar.classList.add('scrolled'); } 
+            else { navbar.classList.remove('scrolled'); }
+        });
+
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+        mobileMenu.addEventListener('click', () => { navLinks.classList.toggle('active'); });
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => { navLinks.classList.remove('active'); });
+        });
+
+        function reveal() {
+            var reveals = document.querySelectorAll('.reveal');
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 150) { reveals[i].classList.add('active'); }
+            }
+        }
+        window.addEventListener('scroll', reveal);
+        reveal();
+
+        const sections = document.querySelectorAll('section');
+        const navItems = document.querySelectorAll('.nav-link');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - sectionHeight / 3)) { current = section.getAttribute('id'); }
+            });
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href').includes(current)) { item.classList.add('active'); }
+            });
+        });
+
+        // FUNGSI KONTAK FORM AJAX
+        const contactForm = document.getElementById('contact-form');
+        const btnKirim = document.getElementById('btn-kirim');
+        if(contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                btnKirim.innerText = "Mengirim...";
+                btnKirim.disabled = true;
+                
+                var nama = document.getElementById('c-nama').value;
+                var email = document.getElementById('c-email').value;
+                var pesan = document.getElementById('c-pesan').value;
+                
+                google.script.run.withSuccessHandler(function(res) {
+                    if(res.success) {
+                        alert(res.message);
+                        contactForm.reset();
+                    } else {
+                        alert("Gagal: " + res.message);
+                    }
+                    btnKirim.innerText = "Kirim Pesan";
+                    btnKirim.disabled = false;
+                }).submitContact(nama, email, pesan);
+            });
+        }
+    </script>
+</body>
+</html>
