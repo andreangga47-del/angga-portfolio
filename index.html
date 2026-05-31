@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Pribadi</title>
+    <meta name="description" content="Website portofolio pribadi yang elegan dan responsif.">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#beranda" class="logo">Porto<span>.</span></a>
+            <nav class="nav-links">
+                <a href="#beranda" class="nav-link active">Beranda</a>
+                <a href="#tentang" class="nav-link">Tentang Saya</a>
+                <a href="#skill" class="nav-link">Skill</a>
+                <a href="#projek" class="nav-link">Projek Saya</a>
+                <a href="#kontak" class="nav-link">Kontak</a>
+            </nav>
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Beranda (Hero) Section -->
+        <section id="beranda" class="hero section reveal">
+            <div class="hero-content">
+                <p class="greeting">Halo, selamat datang!</p>
+                <h1 class="title">Saya seorang <span class="gradient-text">Kreator Digital</span>.</h1>
+                <p class="subtitle">Membangun pengalaman web yang indah, fungsional, dan memberikan kesan yang mendalam.</p>
+                <a href="#projek" class="btn btn-primary">Lihat Projek Saya</a>
+            </div>
+        </section>
+
+        <!-- Tentang Saya Section -->
+        <section id="tentang" class="section reveal">
+            <div class="container">
+                <h2 class="section-title">Tentang Saya</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>Saya adalah seorang profesional yang bersemangat dalam dunia teknologi dan desain. Saya senang mengeksplorasi ide-ide baru dan mengubahnya menjadi karya digital yang bermanfaat.</p>
+                        <p>Dengan fokus pada desain yang bersih dan kode yang efisien, tujuan saya adalah menciptakan antarmuka pengguna yang luar biasa (UI/UX) yang membuat pengguna betah.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skill Section -->
+        <section id="skill" class="section reveal bg-alt">
+            <div class="container">
+                <h2 class="section-title">Keahlian (Skill)</h2>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-icon">🎨</div>
+                        <h3>Desain UI/UX</h3>
+                        <p>Merancang antarmuka yang intuitif dan memanjakan mata.</p>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">💻</div>
+                        <h3>Pengembangan Web</h3>
+                        <p>Membangun website responsif dengan HTML, CSS, dan JavaScript modern.</p>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">📱</div>
+                        <h3>Desain Responsif</h3>
+                        <p>Memastikan tampilan optimal di berbagai ukuran layar dan perangkat.</p>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">🚀</div>
+                        <h3>Optimasi Performa</h3>
+                        <p>Menciptakan website yang ringan, cepat, dan SEO-friendly.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projek Saya Section -->
+        <section id="projek" class="section reveal">
+            <div class="container">
+                <h2 class="section-title">Projek Saya</h2>
+                <div class="projects-grid">
+                    <!-- Projek 1 -->
+                    <div class="project-card">
+                        <div class="project-image placeholder-img-1"></div>
+                        <div class="project-info">
+                            <h3>Aplikasi E-Commerce</h3>
+                            <p>Toko online responsif dengan fitur keranjang belanja dan checkout.</p>
+                            <a href="#" class="project-link">Lihat Detail &rarr;</a>
+                        </div>
+                    </div>
+                    <!-- Projek 2 -->
+                    <div class="project-card">
+                        <div class="project-image placeholder-img-2"></div>
+                        <div class="project-info">
+                            <h3>Dashboard Analitik</h3>
+                            <p>Panel admin modern untuk memvisualisasikan data perusahaan.</p>
+                            <a href="#" class="project-link">Lihat Detail &rarr;</a>
+                        </div>
+                    </div>
+                    <!-- Projek 3 -->
+                    <div class="project-card">
+                        <div class="project-image placeholder-img-3"></div>
+                        <div class="project-info">
+                            <h3>Website Agensi</h3>
+                            <p>Company profile elegan dengan animasi scroll yang interaktif.</p>
+                            <a href="#" class="project-link">Lihat Detail &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kontak Saya Section -->
+        <section id="kontak" class="section reveal bg-alt">
+            <div class="container">
+                <h2 class="section-title">Kontak Saya</h2>
+                <div class="contact-wrapper">
+                    <div class="contact-info">
+                        <h3>Mari Bekerja Sama!</h3>
+                        <p>Apakah Anda memiliki ide projek atau hanya ingin menyapa? Jangan ragu untuk menghubungi saya.</p>
+                        <ul class="contact-list">
+                            <li>📧 email@domainanda.com</li>
+                            <li>📱 +62 812 3456 7890</li>
+                            <li>📍 Jakarta, Indonesia</li>
+                        </ul>
+                    </div>
+                    <form class="contact-form">
+                        <div class="input-group">
+                            <input type="text" placeholder="Nama Anda" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="email" placeholder="Email Anda" required>
+                        </div>
+                        <div class="input-group">
+                            <textarea placeholder="Pesan Anda" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Kirim Pesan</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Portofolio Pribadi. Dibuat dengan cinta.</p>
+        </div>
+    </footer>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+</html>
